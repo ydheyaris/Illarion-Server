@@ -26,10 +26,10 @@ namespace binding {
 auto item_look_at() -> Binding<ItemLookAt> {
     return luabind::class_<ItemLookAt>("ItemLookAt")
             .def(luabind::constructor<>())
-            .enum_("Rareness")[luabind::value("commonItem", ItemLookAt::commonItem),
+            .enum_("Rareness")[(luabind::value("commonItem", ItemLookAt::commonItem),
                                luabind::value("uncommonItem", ItemLookAt::uncommonItem),
                                luabind::value("rareItem", ItemLookAt::rareItem),
-                               luabind::value("epicItem", ItemLookAt::epicItem)]
+                               luabind::value("epicItem", ItemLookAt::epicItem))]
             .property("name", &ItemLookAt::getName, &ItemLookAt::setName)
             .property("rareness", &ItemLookAt::getRareness, &ItemLookAt::setRareness)
             .property("description", &ItemLookAt::getDescription, &ItemLookAt::setDescription)

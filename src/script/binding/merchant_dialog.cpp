@@ -25,13 +25,13 @@ namespace binding {
 
 auto merchant_dialog() -> Binding<MerchantDialog> {
     return luabind::class_<MerchantDialog>("MerchantDialog")
-            .enum_("Result")[luabind::value("playerAborts", MerchantDialog::playerAborts),
-                             luabind::value("playerSells", MerchantDialog::playerSells),
-                             luabind::value("playerBuys", MerchantDialog::playerBuys),
-                             luabind::value("playerLooksAt", MerchantDialog::playerLooksAt)]
-            .enum_("ListType")[luabind::value("listSell", MerchantDialog::listSell),
-                               luabind::value("listBuyPrimary", MerchantDialog::listBuyPrimary),
-                               luabind::value("listBuySecondary", MerchantDialog::listBuySecondary)]
+            .enum_("Result")[(luabind::value("playerAborts", MerchantDialog::playerAborts),
+                              luabind::value("playerSells", MerchantDialog::playerSells),
+                              luabind::value("playerBuys", MerchantDialog::playerBuys),
+                              luabind::value("playerLooksAt", MerchantDialog::playerLooksAt))]
+            .enum_("ListType")[(luabind::value("listSell", MerchantDialog::listSell),
+                                luabind::value("listBuyPrimary", MerchantDialog::listBuyPrimary),
+                                luabind::value("listBuySecondary", MerchantDialog::listBuySecondary))]
             .def(luabind::constructor<std::string, luabind::object>())
             .def("addOffer", (void (MerchantDialog::*)(TYPE_OF_ITEM_ID, const std::string &, TYPE_OF_WORTH)) &
                                      MerchantDialog::addOffer)

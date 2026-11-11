@@ -26,7 +26,7 @@ namespace binding {
 auto weapon_struct() -> Binding<WeaponStruct> {
     return luabind::class_<WeaponStruct>("WeaponStruct")
             .def(luabind::constructor<>())
-            .enum_("type")[luabind::value("slashing", WeaponStruct::slashing),
+            .enum_("type")[(luabind::value("slashing", WeaponStruct::slashing),
                            luabind::value("concussion", WeaponStruct::concussion),
                            luabind::value("puncture", WeaponStruct::puncture),
                            luabind::value("slashingTwoHand", WeaponStruct::slashingTwoHand),
@@ -35,7 +35,7 @@ auto weapon_struct() -> Binding<WeaponStruct> {
                            luabind::value("firearm", WeaponStruct::firearm),
                            luabind::value("arrow", WeaponStruct::arrow), luabind::value("bolt", WeaponStruct::bolt),
                            luabind::value("stone", WeaponStruct::stone), luabind::value("stave", WeaponStruct::stave),
-                           luabind::value("shield", WeaponStruct::shield)]
+                           luabind::value("shield", WeaponStruct::shield))]
             .def_readonly("Attack", &WeaponStruct::Attack)
             .def_readonly("Defence", &WeaponStruct::Defence)
             .def_readonly("Accuracy", &WeaponStruct::Accuracy)

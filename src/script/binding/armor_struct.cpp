@@ -25,10 +25,10 @@ namespace binding {
 
 auto armor_struct() -> Binding<ArmorStruct> {
     return luabind::class_<ArmorStruct>("ArmorStruct")
-            .enum_("type")[luabind::value("clothing", ArmorStruct::clothing),
+            .enum_("type")[(luabind::value("clothing", ArmorStruct::clothing),
                            luabind::value("general", ArmorStruct::general), luabind::value("light", ArmorStruct::light),
                            luabind::value("medium", ArmorStruct::medium), luabind::value("heavy", ArmorStruct::heavy),
-                           luabind::value("juwellery", ArmorStruct::juwellery)]
+                           luabind::value("juwellery", ArmorStruct::juwellery))]
             .def_readonly("BodyParts", &ArmorStruct::BodyParts)
             .def_readonly("PunctureArmor", &ArmorStruct::PunctureArmor)
             .def_readonly("StrokeArmor", &ArmorStruct::StrokeArmor)
