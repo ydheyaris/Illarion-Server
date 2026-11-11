@@ -16,7 +16,7 @@ Details
 
 Standard
 
-   C++20
+   C++23
 
 Requirements
 
@@ -31,7 +31,7 @@ Dependencies fetched automatically during the build
 
    Luabind 0.9.1 with some bugfixes from https://github.com/vilarion/luabind/tree/illarion
    libpqxx 7.6.0
-   range-v3 0.11.0
+   range-v3 0.12.0
    googletest 1.12.0
 
 Build
