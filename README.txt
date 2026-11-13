@@ -16,13 +16,13 @@ Details
 
 Standard
 
-   C++23
+   C++26
 
 Requirements
 
-   GCC 10.2
+   GCC 14
    GNU Make 4.3
-   CMake 3.21
+   CMake 3.27
    Boost 1.74.0
    PostgreSQL 13.3
    Lua 5.2.4

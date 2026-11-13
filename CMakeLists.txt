@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.27)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules/")
 
@@ -29,6 +29,7 @@ string( REGEX MATCH "[0-9]+(\\.[0-9]+)+" illarion_VERSION "${illarion_VERSION_GI
 message( STATUS "Illarion Server version: ${illarion_VERSION} (${illarion_VERSION_DESC})" )
 
 cmake_policy( SET CMP0048 NEW )
+cmake_policy( SET CMP0167 OLD )
 
 project(illarion
         VERSION ${illarion_VERSION}

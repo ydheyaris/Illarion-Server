@@ -1,5 +1,3 @@
-include( Dart )
-
 function( run_test )
     set( multiValueArgs DEPENDENCIES )
     cmake_parse_arguments( run_test "" "" "${multiValueArgs}" ${ARGN} )
