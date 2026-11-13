@@ -23,8 +23,8 @@
 #include "db/SchemaHelper.hpp"
 
 #include <memory>
-#include <pqxx/connection.hxx>
-#include <pqxx/transaction.hxx>
+#include <pqxx/connection>
+#include <pqxx/transaction>
 #include <stdexcept>
 
 using namespace Database;

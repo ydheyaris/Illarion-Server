@@ -21,8 +21,7 @@
 #ifndef RESULT_HPP
 #define RESULT_HPP
 
-#include <pqxx/result.hxx>
-#include <pqxx/result_iterator.hxx>
+#include <pqxx/result>
 
 namespace Database {
 /* This file contains just some namespaces that hide the pqxx implementation

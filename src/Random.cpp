@@ -25,6 +25,11 @@ auto Random::uniform() -> double {
     return uniform(rng);
 }
 
+auto Random::uniform(double min, double max) -> double {
+    std::uniform_real_distribution<double> uniform(min, max);
+    return uniform(rng);
+}
+
 auto Random::normal(double mean, double sd) -> double {
     std::normal_distribution<double> norm(mean, sd);
     return norm(rng);

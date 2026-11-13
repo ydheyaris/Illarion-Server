@@ -25,12 +25,13 @@ namespace binding {
 
 auto crafting_dialog() -> Binding<CraftingDialog> {
     return luabind::class_<CraftingDialog>("CraftingDialog")
-            .enum_("Result")[luabind::value("playerAborts", CraftingDialog::playerAborts),
-                             luabind::value("playerCrafts", CraftingDialog::playerCrafts),
-                             luabind::value("playerLooksAtItem", CraftingDialog::playerLooksAtCraftable),
-                             luabind::value("playerLooksAtIngredient", CraftingDialog::playerLooksAtIngredient),
-                             luabind::value("playerCraftingComplete", CraftingDialog::playerCraftingComplete),
-                             luabind::value("playerCraftingAborted", CraftingDialog::playerCraftingAborted)]
+            .enum_("Result")[(
+                    luabind::value("playerAborts", CraftingDialog::playerAborts),
+                    luabind::value("playerCrafts", CraftingDialog::playerCrafts),
+                    luabind::value("playerLooksAtItem", CraftingDialog::playerLooksAtCraftable),
+                    luabind::value("playerLooksAtIngredient", CraftingDialog::playerLooksAtIngredient),
+                    luabind::value("playerCraftingComplete", CraftingDialog::playerCraftingComplete),
+                    luabind::value("playerCraftingAborted", CraftingDialog::playerCraftingAborted))]
             .def(luabind::constructor<std::string, uint16_t, uint16_t, luabind::object>())
             .def("clearGroupsAndProducts", &CraftingDialog::clearGroupsAndProducts)
             .def("addGroup", &CraftingDialog::addGroup)

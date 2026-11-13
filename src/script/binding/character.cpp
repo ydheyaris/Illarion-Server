@@ -171,7 +171,7 @@ auto character() -> Binding<Character> {
             .def("stopAttack", &Character::stopAttack)
             .def("getAttackTarget", &Character::getAttackTarget)
             //.def_readonly("isTarget", &Character::isTarget)
-            .enum_("body_pos")[luabind::value("backpack", BACKPACK), luabind::value("head", HEAD),
+            .enum_("body_pos")[(luabind::value("backpack", BACKPACK), luabind::value("head", HEAD),
                                luabind::value("neck", NECK), luabind::value("breast", BREAST),
                                luabind::value("hands", HANDS), luabind::value("left_tool", LEFT_TOOL),
                                luabind::value("right_tool", RIGHT_TOOL),
@@ -180,30 +180,30 @@ auto character() -> Binding<Character> {
                                luabind::value("feet", FEET), luabind::value("coat", COAT),
                                luabind::value("belt_pos_1", BELT1), luabind::value("belt_pos_2", BELT2),
                                luabind::value("belt_pos_3", BELT3), luabind::value("belt_pos_4", BELT4),
-                               luabind::value("belt_pos_5", BELT5), luabind::value("belt_pos_6", BELT6)]
-            .enum_("magic_flags")[luabind::value("mage", MAGE), luabind::value("priest", PRIEST),
-                                  luabind::value("bard", BARD), luabind::value("druid", DRUID)]
-            .enum_("talk_type")[luabind::value("say", Character::tt_say),
+                               luabind::value("belt_pos_5", BELT5), luabind::value("belt_pos_6", BELT6))]
+            .enum_("magic_flags")[(luabind::value("mage", MAGE), luabind::value("priest", PRIEST),
+                                  luabind::value("bard", BARD), luabind::value("druid", DRUID))]
+            .enum_("talk_type")[(luabind::value("say", Character::tt_say),
                                 luabind::value("whisper", Character::tt_whisper),
-                                luabind::value("yell", Character::tt_yell)]
-            .enum_("direction")[luabind::value("dir_north", dir_north), luabind::value("dir_northeast", dir_northeast),
+                                luabind::value("yell", Character::tt_yell))]
+            .enum_("direction")[(luabind::value("dir_north", dir_north), luabind::value("dir_northeast", dir_northeast),
                                 luabind::value("dir_east", dir_east), luabind::value("dir_southeast", dir_southeast),
                                 luabind::value("dir_south", dir_south), luabind::value("dir_southwest", dir_southwest),
                                 luabind::value("dir_west", dir_west), luabind::value("dir_northwest", dir_northwest),
-                                luabind::value("dir_up", dir_up), luabind::value("dir_down", dir_down)]
-            .enum_("character_type")[luabind::value("player", Character::player),
+                                luabind::value("dir_up", dir_up), luabind::value("dir_down", dir_down))]
+            .enum_("character_type")[(luabind::value("player", Character::player),
                                      luabind::value("monster", Character::monster),
-                                     luabind::value("npc", Character::npc)]
-            .enum_("sex_type")[luabind::value("male", Character::male), luabind::value("female", Character::female)]
+                                     luabind::value("npc", Character::npc))]
+            .enum_("sex_type")[(luabind::value("male", Character::male), luabind::value("female", Character::female))]
             .enum_("face_to")
-                    [luabind::value("north", Character::north), luabind::value("northeast", Character::northeast),
+                    [(luabind::value("north", Character::north), luabind::value("northeast", Character::northeast),
                      luabind::value("east", Character::east), luabind::value("southeast", Character::southeast),
                      luabind::value("south", Character::south), luabind::value("southwest", Character::southwest),
-                     luabind::value("west", Character::west), luabind::value("northwest", Character::northwest)]
+                     luabind::value("west", Character::west), luabind::value("northwest", Character::northwest))]
             .enum_("race_type")[races]
-            .enum_("inform_type")[luabind::value("lowPriority", Character::informScriptLowPriority),
+            .enum_("inform_type")[(luabind::value("lowPriority", Character::informScriptLowPriority),
                                   luabind::value("mediumPriority", Character::informScriptMediumPriority),
-                                  luabind::value("highPriority", Character::informScriptHighPriority)];
+                                  luabind::value("highPriority", Character::informScriptHighPriority))];
 }
 
 } // namespace binding

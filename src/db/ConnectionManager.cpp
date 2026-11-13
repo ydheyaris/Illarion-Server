@@ -24,7 +24,7 @@
 #include "db/Connection.hpp"
 
 #include <boost/cstdint.hpp>
-#include <pqxx/connection.hxx>
+#include <pqxx/connection>
 #include <sstream>
 #include <string>
 

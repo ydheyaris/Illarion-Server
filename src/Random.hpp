@@ -30,6 +30,7 @@ private:
 
 public:
     static auto uniform() -> double;
+    static auto uniform(double min, double max) -> double;
     static auto normal(double mean, double sd) -> double;
 
     template <class IntType> static auto uniform(IntType min, IntType max) -> IntType {

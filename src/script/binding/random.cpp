@@ -19,15 +19,19 @@
  */
 
 #include "Random.hpp"
+#include <boost/function.hpp>
 
 #include "script/binding/binding.hpp"
 
 namespace binding {
 
 auto random() -> Binding<Random> {
-    return luabind::class_<Random>("Random").scope[luabind::def("uniform", (double (*)()) & Random::uniform),
-                                                   luabind::def("uniform", (int (*)(int, int)) & Random::uniform),
-                                                   luabind::def("normal", &Random::normal)];
+    luabind::class_<Random> cls("Random");
+    auto uniform_fn = [](double a, double b) { return Random::uniform(a, b); };
+    boost::function<double(double, double)> uniform_fn_boost(uniform_fn);
+    cls.def("uniform", uniform_fn_boost);
+    cls.def("normal", &Random::normal);
+    return cls;
 }
 
 } // namespace binding
