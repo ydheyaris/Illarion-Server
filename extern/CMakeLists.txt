@@ -28,17 +28,6 @@ set( LUABIND_FOUND 1 CACHE BOOL "Luabind found" FORCE )
 set( LUABIND_INCLUDE_DIRS "${luabind_SOURCE_DIR};${luabind_BINARY_DIR};${Boost_INCLUDE_DIRS};${LUA_INCLUDE_DIR}" CACHE STRING "Include directories for Luabind library" FORCE )
 set( LUABIND_LIBRARIES "luabind;${LUA_LIBRARIES}" CACHE STRING "Link libraries for Luabind library" FORCE )
 
-FetchContent_Declare(
-    range_v3
-    GIT_REPOSITORY https://github.com/ericniebler/range-v3.git
-    GIT_TAG        0.12.0
-    #GIT_SHALLOW    ON
-)
-
-if( NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set( CMAKE_BUILD_TYPE "Release" )
-endif()
-FetchContent_MakeAvailable( range_v3 )
 
 FetchContent_Declare(
     pqxx

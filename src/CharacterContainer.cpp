@@ -23,9 +23,10 @@
 #include "Player.hpp"
 #include "globals.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <map>
-#include <range/v3/all.hpp>
+#include <ranges>
 #include <unordered_map>
 
 template <class T> auto CharacterContainer<T>::getPosition(TYPE_OF_CHARACTER_ID id, position &pos) -> bool {
@@ -51,9 +52,9 @@ template <class T> auto CharacterContainer<T>::find(const std::string &name) con
         return find(id);
     }
 
-    using namespace ranges;
+    using namespace std::ranges;
     auto namesMatch = [&name](pointer character) { return comparestrings_nocase(character->getName(), name); };
-    auto characters = container | view::values;
+    auto characters = container | views::values;
     auto result = find_if(characters, namesMatch);
 
     if (result != characters.end()) {

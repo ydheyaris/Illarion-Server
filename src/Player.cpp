@@ -50,8 +50,10 @@
 #include "script/server.hpp"
 #include "tuningConstants.hpp"
 
+#include <algorithm>
+#include <iterator>
 #include <memory>
-#include <range/v3/all.hpp>
+#include <ranges>
 #include <sstream>
 #include <utility>
 
@@ -218,7 +220,7 @@ void Player::setAlive(bool alive) {
 }
 
 void Player::openShowcase(Container *container, const ScriptItem &item, bool carry) {
-    using namespace ranges;
+    using namespace std::ranges;
     auto containsContainer = [container](const auto &showcase) { return showcase.second->contains(container); };
     auto result = find_if(showcases, containsContainer);
 
@@ -289,9 +291,9 @@ void Player::updateShowcaseSlot(Container *container, TYPE_OF_CONTAINERSLOTS slo
 auto Player::isShowcaseOpen(uint8_t showcase) const -> bool { return showcases.find(showcase) != showcases.cend(); }
 
 auto Player::isShowcaseOpen(Container *container) const -> bool {
-    using namespace ranges;
+    using namespace std::ranges;
     auto containsContainer = [container](const auto &showcase) { return showcase->contains(container); };
-    auto showcaseView = showcases | view::values;
+    auto showcaseView = showcases | views::values;
     auto result = find_if(showcaseView, containsContainer);
     return result != showcaseView.end();
 }
@@ -305,7 +307,7 @@ auto Player::isShowcaseInInventory(uint8_t showcase) const -> bool {
 }
 
 auto Player::getShowcaseId(Container *container) const -> uint8_t {
-    using namespace ranges;
+    using namespace std::ranges;
     auto containsContainer = [container](const auto &showcase) { return showcase.second->contains(container); };
     auto result = find_if(showcases, containsContainer);
 
@@ -377,7 +379,7 @@ void Player::lookIntoShowcaseContainer(uint8_t showcase, unsigned char pos) {
         Container *showcaseContainer = getShowcaseContainer(showcase);
 
         auto isShowcaseContainer = [showcaseContainer](auto container) { return container == showcaseContainer; };
-        bool allowedToOpenContainer = ranges::any_of(depotContents | ranges::view::values, isShowcaseContainer);
+        bool allowedToOpenContainer = std::ranges::any_of(depotContents | std::views::values, isShowcaseContainer);
 
         if ((showcaseContainer != nullptr) && allowedToOpenContainer) {
             Container *tempc = nullptr;
@@ -1174,8 +1176,8 @@ auto Player::save() noexcept -> bool {
             }
 
             // add depots to container list
-            ranges::transform(depotContents, ranges::back_inserter(containers),
-                              [](const auto &depot) { return container_struct(depot.second, 0, depot.first); });
+            std::ranges::transform(depotContents, std::back_inserter(containers),
+                                   [](const auto &depot) { return container_struct(depot.second, 0, depot.first); });
             auto stream =
                     connection->streamTo({server, "playeritems"},
                                          {"pit_playerid", "pit_linenumber", "pit_in_container", "pit_depot",
@@ -1436,7 +1438,7 @@ auto Player::load() noexcept -> bool {
 
             Result results = query.execute();
 
-            ranges::for_each(results, [&depotid](const ResultTuple &row) {
+            std::ranges::for_each(results, [&depotid](const ResultTuple &row) {
                 depotid.push_back(row["pit_depot"].as<uint32_t>());
             });
         }

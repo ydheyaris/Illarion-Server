@@ -24,7 +24,8 @@
 #include "Logger.hpp"
 #include "script/LuaLongTimeEffectScript.hpp"
 
-#include <range/v3/all.hpp>
+#include <algorithm>
+#include <ranges>
 
 namespace Data {
 
@@ -129,7 +130,7 @@ void preReload() {
 }
 
 auto getIdFromName(const std::string &itemName) -> TYPE_OF_ITEM_ID {
-    using namespace ranges;
+    using namespace std::ranges;
     TYPE_OF_ITEM_ID item = 0;
 
     auto foundItem = [itemName](const auto &item) { return item.second.serverName == itemName; };

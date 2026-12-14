@@ -42,7 +42,9 @@
 #include <cmath>
 #include <limits>
 #include <map>
-#include <range/v3/all.hpp>
+#include <functional>
+#include <numeric>
+#include <ranges>
 
 extern std::unique_ptr<RaceTypeTable> raceTypes;
 
@@ -244,9 +246,10 @@ void Character::setInvisible(bool invisible) { isinvisible = invisible; }
 auto toNumber = [](const Item &item) { return item.getNumber(); };
 
 auto Character::countItem(TYPE_OF_ITEM_ID itemid) const -> int {
-    using namespace ranges;
+    using namespace std::ranges;
     auto hasItemId = [itemid](const Item &item) { return item.getId() == itemid; };
-    int count = accumulate(items | view::filter(hasItemId) | view::transform(toNumber), 0);
+    auto counted = items | views::filter(hasItemId) | views::transform(toNumber);
+    int count = fold_left(counted, 0, std::plus<int>{});
 
     if ((items.at(BACKPACK).getId() != 0) && (backPackContents != nullptr)) {
         count += backPackContents->countItem(itemid);
@@ -257,13 +260,14 @@ auto Character::countItem(TYPE_OF_ITEM_ID itemid) const -> int {
 
 auto Character::countItemAt(const std::string &where, TYPE_OF_ITEM_ID itemid, script_data_exchangemap const *data) const
         -> int {
-    using namespace ranges;
+    using namespace std::ranges;
     auto hasItemIdAndData = [itemid, data](const Item &item) {
         return item.getId() == itemid && (data == nullptr || item.hasData(*data));
     };
 
     if (where == "all") {
-        int count = accumulate(items | view::filter(hasItemIdAndData) | view::transform(toNumber), 0);
+        auto counted = items | views::filter(hasItemIdAndData) | views::transform(toNumber);
+        int count = fold_left(counted, 0, std::plus<int>{});
 
         if ((items.at(BACKPACK).getId() != 0) && (backPackContents != nullptr)) {
             count += backPackContents->countItem(itemid, data);
@@ -273,14 +277,15 @@ auto Character::countItemAt(const std::string &where, TYPE_OF_ITEM_ID itemid, sc
     }
 
     if (where == "belt") {
-        return accumulate(items | view::slice(MAX_BODY_ITEMS, MAX_BODY_ITEMS + MAX_BELT_SLOTS) |
-                                  view::filter(hasItemIdAndData) | view::transform(toNumber),
-                          0);
+        auto counted = items | views::drop(MAX_BODY_ITEMS) | views::take(MAX_BELT_SLOTS) |
+                              views::filter(hasItemIdAndData) | views::transform(toNumber);
+        return fold_left(counted, 0, std::plus<int>{});
     }
 
     if (where == "body") {
-        return accumulate(
-                items | view::take(MAX_BODY_ITEMS) | view::filter(hasItemIdAndData) | view::transform(toNumber), 0);
+        auto counted =
+                items | views::take(MAX_BODY_ITEMS) | views::filter(hasItemIdAndData) | views::transform(toNumber);
+        return fold_left(counted, 0, std::plus<int>{});
     }
 
     if (where == "backpack") {
