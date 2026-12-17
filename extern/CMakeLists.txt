@@ -10,6 +10,14 @@ FetchContent_Declare(
 FetchContent_MakeAvailable( googletest )
 
 FetchContent_Declare(
+    luabridge3
+    GIT_REPOSITORY https://github.com/kunitoki/LuaBridge3.git
+    GIT_TAG        master
+)
+
+FetchContent_MakeAvailable( luabridge3 )
+
+FetchContent_Declare(
     luabind
     GIT_REPOSITORY https://github.com/vilarion/luabind.git
     GIT_TAG        a9287d342c70a37b68beca694ee75f2d5c747db4 #origin/master
