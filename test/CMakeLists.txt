@@ -1,4 +1,4 @@
-include( Dart )
+#include( Dart )
 
 function( run_test )
     set( multiValueArgs DEPENDENCIES )

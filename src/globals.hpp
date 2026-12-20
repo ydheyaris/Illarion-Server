@@ -27,6 +27,7 @@
 #include <exception>
 #include <iostream>
 #include <map>
+#include <vector>
 
 struct FieldNotFound : std::exception {};
 struct MapError : std::exception {};

@@ -21,16 +21,15 @@
 #ifndef RESULT_HPP
 #define RESULT_HPP
 
-#include <pqxx/result.hxx>
-#include <pqxx/result_iterator.hxx>
+#include <pqxx/result>
 
 namespace Database {
 /* This file contains just some namespaces that hide the pqxx implementation
  * of the SQL Query result handling.
  */
 using Result = pqxx::result;
-using ResultTuple = pqxx::row;
-using ResultField = pqxx::field;
+using ResultTuple = pqxx::row_ref;
+using ResultField = pqxx::field_ref;
 using PResult = Result *;
 } // namespace Database
 

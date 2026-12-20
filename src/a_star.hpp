@@ -30,6 +30,7 @@
 #include <boost/operators.hpp>
 #include <boost/unordered_map.hpp>
 #include <vector>
+#include <list>
 
 namespace pathfinding {
 

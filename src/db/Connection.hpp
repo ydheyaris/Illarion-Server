@@ -22,9 +22,9 @@
 #define DB_CONNECTION_HPP
 
 #include <memory>
-#include <pqxx/connection.hxx>
-#include <pqxx/stream_to.hxx>
-#include <pqxx/transaction.hxx>
+#include <pqxx/connection>
+#include <pqxx/stream_to>
+#include <pqxx/transaction>
 #include <string>
 
 namespace Database {

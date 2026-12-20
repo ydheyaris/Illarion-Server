@@ -9,8 +9,7 @@ FetchContent_Declare(
 
 FetchContent_GetProperties( googletest )
 if( NOT googletest_POPULATED )
-    FetchContent_Populate( googletest )
-    add_subdirectory( ${googletest_SOURCE_DIR} ${googletest_BINARY_DIR} )
+    FetchContent_MakeAvailable( googletest )
 endif()
 
 FetchContent_Declare(
@@ -18,59 +17,53 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/vilarion/luabind.git
     GIT_TAG        a9287d342c70a37b68beca694ee75f2d5c747db4 #origin/master
     #GIT_SHALLOW    ON
-    PATCH_COMMAND  git checkout -- CMakeLists.txt && git apply --reject --ignore-space-change --ignore-whitespace "${CMAKE_CURRENT_SOURCE_DIR}/luabind.patch"
+    PATCH_COMMAND  patch -p1 -i "${CMAKE_CURRENT_SOURCE_DIR}/luabind.patch"
 )
 
-FetchContent_GetProperties( luabind )
-if( NOT luabind_POPULATED )
-    FetchContent_Populate( luabind )
-    set( LUABIND_USE_CXX11 true )
-    set( LUABIND_DYNAMIC_LINK false )
-    if( CMAKE_CXX_COMPILER_ID STREQUAL "GNU" )
-        string( REPLACE "-O3" "-O2" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}" )
-    endif()
-    add_subdirectory( ${luabind_SOURCE_DIR} ${luabind_BINARY_DIR} )
+set( LUABIND_USE_CXX11 ON CACHE BOOL "" FORCE )
+set( LUABIND_DYNAMIC_LINK OFF CACHE BOOL "" FORCE )
+set( BUILD_STATIC ON CACHE BOOL "" FORCE )
+set( BUILD_SHARED OFF CACHE BOOL "" FORCE )
+
+if( CMAKE_CXX_COMPILER_ID STREQUAL "GNU" )
+    string( REPLACE "-O3" "-O2" CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}" )
 endif()
 
-set( LUABIND_FOUND 1 CACHE BOOL "Luabind found" FORCE )
-set( LUABIND_INCLUDE_DIRS "${luabind_SOURCE_DIR};${luabind_BINARY_DIR};${Boost_INCLUDE_DIRS};${LUA_INCLUDE_DIR}" CACHE STRING "Include directories for Luabind library" FORCE )
-set( LUABIND_LIBRARIES "luabind;${LUA_LIBRARIES}" CACHE STRING "Link libraries for Luabind library" FORCE )
+FetchContent_MakeAvailable( luabind )
 
 FetchContent_Declare(
     range_v3
     GIT_REPOSITORY https://github.com/ericniebler/range-v3.git
-    GIT_TAG        4989f3e9ff2efee1852942bb9328ef121369ba02 #origin/0.11.0
+    GIT_TAG        a81477931a8aa2ad025c6bda0609f38e09e4d7ec #origin/0.12.0
     #GIT_SHALLOW    ON
 )
 
 FetchContent_GetProperties( range_v3 )
 if( NOT range_v3_POPULATED )
-    FetchContent_Populate( range_v3 )
+    FetchContent_MakeAvailable( range_v3 )
     if( NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
         set( CMAKE_BUILD_TYPE "Release" )
     endif()
-    add_subdirectory( ${range_v3_SOURCE_DIR} ${range_v3_BINARY_DIR} )
 endif()
 
 FetchContent_Declare(
     pqxx
     GIT_REPOSITORY https://github.com/jtv/libpqxx.git
-    GIT_TAG        65b619558dc147d2423b52ab3054d0b0e59354a1 #master
+    GIT_TAG        92e7d64a3ee91abcecbd5182096a8d8d36de12c0 #master/8.0.2
     #GIT_SHALLOW    ON
 )
 
 FetchContent_GetProperties( pqxx )
 if( NOT pqxx_POPULATED )
-    FetchContent_Populate( pqxx )
+    FetchContent_MakeAvailable( pqxx )
     if( NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
         set( CMAKE_BUILD_TYPE "Release" )
     endif()
     set( SKIP_BUILD_TEST on )
     set( BUILD_SHARED_LIBS off )
-    add_subdirectory( ${pqxx_SOURCE_DIR} ${pqxx_BINARY_DIR} )
 endif()
 
 set( PQXX_FOUND 1 CACHE BOOL "libpqxx found" FORCE )
 set( PQXX_INCLUDE_DIRS "${pqxx_SOURCE_DIR};${pqxx_BINARY_DIR}" CACHE STRING "Include directories for pqxx library" FORCE )
 set( PQXX_LIBRARIES "pqxx" CACHE STRING "Link libraries for pqxx library" FORCE )
-set( PQXX_VERSION_STRING "7.6" )
+set( PQXX_VERSION_STRING "8.0.2" )
